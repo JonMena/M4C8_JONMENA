@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHECKPOINT 8</title>
+    <link rel="stylesheet" href="../CSS/css.css">
+</head>
+
+<body>
+    <div class="todo">
+        <h1>¿Qué tipo de bucles hay en JS?</h1>
+
+        <p>
+            Un bucle (o loop) es una estructura de control que permite ejecutar un bloque de código varias veces de
+            forma automática. En lugar de escribir la misma instrucción 100 veces, usamos un bucle que lo haga por
+            nosotros mientras se cumpla una condición específica.
+        </p>
+
+        <div class="imagen">
+            <img id = "img_presentacion" src="../IMAGENES/LOOP.png" alt="loop">
+        </div>
+
+        <h2>Porque se utilizan?</h2>
+        <p>
+            Se utilizan para manejar tareas repetitivas y procesar colecciones de datos (como una lista de usuarios o de
+            productos). Son muy eficientes en programación, nos permiten ahorrar líneas de código y manejar
+            grandes volúmenes de información de manera dinámica.
+        </p>
+
+        <h2>Tipos de bucles</h2>
+
+        <p>
+        <ul>
+            <li>
+                <h3>Bucle <code>for</code>:</h3>
+                <p>Es el más utilizado cuando sabemos de antemano cuántas veces queremos que se repita la acción. Se basa en una estructura de tres partes: inicialización, condición de permanencia y expresión final.
+                </p>
+                <div class="imagen"><img id="imagen_for" src="../IMAGENES/BUCLE FOR.png" alt="for"></div>
+                <p><b>Sintaxis:</b></p>
+                <pre>
+                    <code>
+                        for (inicialización; condición; actualización) {
+                            // código
+                        }
+                    </code>
+                </pre>
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        for (let i = 0; i < 5; i++) {
+                            console.log(`Iteración ${i}`);
+                        }
+                    </code>
+                </pre>
+
+                <h3>Casos de uso</h3>
+                    <ul>
+                        <li>
+                            <p><b>Recorrer Arrays por Índice</b>: Cuando necesitas la posición numérica de los elementos (Ej: nombrar el elemento en la posición 3).</p>
+                        </li>
+                        <li>
+                            <p><b>Contadores precisos</b>: Ejecutar una acción un número exacto de veces (Ej: generar 10 filas de una tabla).</p>
+                        </li>
+                        <li>
+                            <p><b>Algoritmos complejos</b>: Cuando no solo quieres ir de uno en uno, sino que necesitas saltos (Ej: solo números pares: i += 2).</p>
+                        </li>
+                    </ul>
+                </p>
+
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li><p><b>Todo en una línea</b>: El inicio (let i = 0), la condición (i < 5) y el incremento (i++) están declarados en el mismo sitio. Es imposible que se te olvide el incremento.</p></li>
+                        <li><p><b>Control total</b>: Puedes empezar desde el final e ir hacia atrás, saltar elementos o detenerlo exactamente donde quieras.</p></li>
+                    </ul>
+
+                <p>
+                    <h3>Buenas practicas</h3>
+                    <ul>
+                        <li><p><b>Usa let en lugar de var</b> Declara siempre el contador con let para que la variable solo exista dentro del bucle y no cause errores en el resto de tu código.</p></li>
+                        <li><p><b>Cachea la longitud del Array</b>: Si recorres una lista larga guarda su tamaño en una variable (Ej: let limite = lista.length) para que el navegador no tenga que calcularlo en cada vuelta, mejorando el rendimiento.</p></li>
+                        <li><p><b>Mantén la condición simple</b>: Evita poner lógica compleja o llamadas a funciones dentro de la condición del for. Si la condición es difícil de leer es mejor usar otro tipo de bucle o preparar los datos antes.</p></li>
+                    </ul>
+                </p>
+            </li>
+            </br>
+            <li>
+                <h3>Bucle <code>while</code>:</h3>
+                <p>El while ejecuta un bloque de código siempre y cuando la condición especificada se evalúe como verdadera. Si la condición es falsa desde el principio el código nunca se ejecuta.
+                </p>
+                
+                <div class="imagen"><img src="../IMAGENES/BUCLE WHILE.png" alt="while"></div>
+
+                <p><b>Sintaxis:</b></p>
+                <pre>
+                    <code>
+                        while (condición) {
+                            // código
+                        }
+                    </code>
+                </pre>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        let i = 0;
+                        while (i < 5) {
+                            console.log(i);
+                            i++;
+                        }
+                    </code>
+                </pre>
+                <h3>Casos de uso</h3>
+                <ul>
+                    <li><p><b>Lectura de flujos de datos</b>: Por ejemplo, leer líneas de un archivo hasta que no queden más.</p></li>
+                    <li><p><b>Estados dinámicos</b>: Mantener un proceso activo mientras una variable de estado sea <code>true</code> (como un juego en marcha o una escucha de eventos).</p></li>
+                    <li><p><b>Búsquedas</b>: Recorrer algo hasta encontrar un elemento específico y detenerse al momento.</p></li>
+                </ul>
+                </p>
+
+                 <p>
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li><p><b>Seguridad</b>: Al evaluar la condición al principio, evitas ejecutar código con datos erróneos.</p></li>
+                        <li><p><b>Flexibilidad</b>: No necesitas saber el número de vueltas exactas (como en el for), solo necesitas saber qué condición debe detenerlo.</p></li>
+                    </ul>
+                </p>
+
+                 <p>
+                    <h3>Buenas practicas</h3>
+                    <ul>
+                        <li><p><b>Asegura el cambio de la condición</b>: Debes modificar siempre la variable de control dentro del bloque, sino crearás un bucle infinito que romperá tu aplicación.</p></li>
+                        <li><p><b>Inicializa variables externas</b>: Asegúrate de que las variables usadas en la condición tengan un valor válido antes de que empiece el bucle para evitar errores de como el: "undefined"</p></li>
+                        <li><p><b>Elije el while cuando no sabes lo que va a pasar</b>: Úsalo solo cuando no sepas cuántas iteraciones habrá. Si sabes el número exacto un for suele ser más limpio y menos propenso a errores.</p></li>
+                    </ul>
+                </p>
+            </li>
+            <li>
+                <h3>Bucle <code>Do...while</code>:</h3>
+                <p>Similar a while, pero evalúa la condición después de ejecutar el bloque. Garantiza al menos una ejecución.
+                </p>
+
+                <div class="imagen"><img src="../IMAGENES/BUCLE DO WHILE.png" alt="DO WHILE"></div>
+
+                <p>
+                    <b>Sintaxis</b>:
+                    <pre>
+                        <code>
+                            do {
+                                // código
+                            } while (condición);
+                        </code>
+                    </pre>
+                </p>
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        let i = 0;
+                        do {
+                            i++;
+                            console.log("Vuelta: " + i);
+                        } while (i < 5);
+                    </code>
+                </pre>
+                
+                <h3>Casos de uso</h3>
+                    <ul>
+                        <li><p><b>Validación de Entradas</b>: Cuando necesitas pedirle un dato al usuario y, si es incorrecto, volver a pedírselo. La primera petición siempre debe ocurrir.</p></li>
+                        <li><p><b>Reintentos de Conexión</b>: Intentar conectar con una API o base de datos al menos una vez antes de comprobar si la conexión tuvo éxito o si hay que reintentar.</p></li> 
+                        <li><p><b>Menús de Consola</b>: Mostrar un menú de opciones a un usuario y esperar su respuesta para decidir si el programa continúa o termina.</p></li>
+                    </ul>
+
+                 <p>
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li><p><b>Ejecución garantizada</b> Te asegura que el cuerpo del bucle se ejecute una vez incluso si la condición es falsa desde el principio (algo que el while normal no hace).</p></li>
+
+                        <li><p><b>Lógica Natural</b>: Es más intuitivo para procesos donde la acción va antes de la comprobación (Ej: "Lanza el dado y, si no sale un seis, vuelve a lanzar").</p></li>
+                    </ul>
+
+                 <p>
+                    <h3>Buenas practicas</h3> 
+                    <ul>
+                        <li><p><b>Uso para procesos de prueba-error</b>: Emplea este bucle específicamente cuando la acción inicial es obligatoria para obtener el valor que luego será evaluado en la condición, como en peticiones a red o entradas de usuario.</p></li>
+                        <li><p><b>Control estricto de la variable de salida</b>: Asegúrate de que la variable que controla el while se modifique correctamente dentro del do para evitar bucles infinitos que bloqueen el navegador o el servidor.</p></li>
+                    </ul>
+                </p>
+            </li>
+            <li>
+                <h3>Bucle <code>For...in</code>:</h3>
+                <p>Itera sobre las claves (propiedades enumerables) de un objeto, incluyendo las heredadas.</p>
+
+                <div class="imagen"><img src="../IMAGENES/BUCLE FOR IN.png" alt="for_in"></div>
+
+                <p>
+                    <b>Sintaxis</b>:
+                    <pre>
+                        <code>
+                            for (clave in objeto) {
+                                 // código
+                                }
+                        </code>
+                    </pre>
+                </p>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        const usuario = { nombre: "Ana", edad: 28, rol: "admin" };
+                        for (const key in usuario) {
+                            console.log(`${key}: ${usuario[key]}`);
+                        }
+                    </code>
+                </pre>
+                <p>
+                    <h3>Casos de uso</h3>
+                    <ul>
+                        <li><p><b>Inspección de Objetos</b>: Cuando recibes datos de una API y no sabes exactamente qué propiedades trae, pero necesitas procesarlas todas.</p></li>
+                        <li><p><b>Validación de Formularios</b>: Recorrer un objeto que contiene los errores de un formulario para ver si alguno está activo.</p></li>
+                        <li><p><b>Configuraciones</b>: Aplicar una lista de estilos o configuraciones dinámicas a un componente.</p></li>
+                    </ul>
+                </p>
+
+                <p>
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li><p><b>Simplicidad</b>: No hacen falta los <code>i = 0, i < length y i++</code>. El código es mucho más limpio y legible.</p></li>
+                        <li><p><b>Flexibilidad</b>: Funciona sin importar cuántas propiedades tenga el objeto; si añades una nueva mañana, el bucle la detectará automáticamente.</p></li>
+                    </ul>
+                </p>
+
+                <p>
+                    <b>Buenas practicas</b>:
+                    <ul>
+                        <li><p><b>Uso exclusivo para objetos</b>: Utiliza este bucle únicamente para recorrer las propiedades de objetos, ya que en arrays no garantiza el orden y trata los índices como texto, lo que genera errores lógicos.</p></li>
+                        <li><p><b>Nombres de llave descriptivos</b>: En lugar de usar siempre key, utiliza nombres que den contexto, como <code>for (let atributo in usuario)</code>. Esto hace que el código se explique solo y sea mucho más fácil de mantener.</p></li>
+                    </ul>
+                </p>
+            </li>
+            <li>
+                <h3>Bucle <code>For...each</code>:</h3>
+                <p>Método de arrays que ejecuta una función callback por cada elemento.</p>
+
+                <div class="imagen"><img src="../IMAGENES/BUCLE FOR EACH.png" alt="for_each"></div>
+
+                <p>
+                    <b>Sintaxis</b>:
+                    <pre>
+                        <code>
+                            array.forEach((valor, indice, array) => {
+                                // código
+                            });
+                        </code>
+                    </pre>
+                </p>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        const frutas = ["manzana", "platano", "tomate"];
+                        frutas.forEach((fruta, indice) => {
+                            console.log(`${indice}: ${fruta}`);
+                        });
+                    </code>
+                </pre>
+                
+                <p>
+                    <h3>Casos de uso</h3>
+                    <ul>
+                        <li><p><b>Recorrer listas simples</b>: Imprimir elementos, enviarlos a una base de datos o mostrarlos en pantalla.</p></li>
+                        <li><p><b>Efectos secundarios</b>: Cuando quieres que pase algo por cada elemento (como disparar una alerta) pero no necesitas crear un nuevo array.</p></li>
+                    </ul>
+                </p>
+
+                <p>
+                    <h3>Beneficios</h3>
+                    <ul>
+                        <li><p><b>Cero configuración</b>: No tienes que gestionar contadores (i++) ni condiciones de parada. El método sabe exactamente cuándo empieza y cuándo termina el array.</p></li>
+                        <li><p><b>Evita errores de índice</b>: Al no manejar manualmente el número de vueltas, es imposible equivocarse y pedir un elemento que no existe.</p></li>
+                    </ul>
+                </p>
+
+                <p>
+                    <h3>Buenas practicas</h3>
+                    <ul>
+                        <li><p><b>No lo uses si necesitas break o continue</b>: El forEach no se puede detener ni saltar vueltas; si necesitas romper el bucle a mitad, usa un for tradicional.</p></li>
+                        <li><p><b>Usa Arrow Functions para brevedad</b>: Emplea la sintaxis de flecha "(item) => { ... }" para mantener el código compacto y que el contexto del this no se pierda.</p></li>
+                        <li><p><b>No lo uses para transformar datos</b>: Si tu intención es crear una nueva lista basada en la original (ej. duplicar precios), usa .map() en lugar de .forEach(), ya que es la herramienta diseñada para eso.</p></li>
+                    </ul>
+                </p>
+            </li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Cuáles son las diferencias entre const, let y var?</h1>
+
+        <p>En JavaScript, tenemos tres formas de declarar variables. Aunque a simple vista parezcan similares, se comportan de manera muy distinta en cuanto a su alcance, su capacidad de ser declaradas de nuevo y su mutabilidad.</p>
+
+        <div class="imagen"><img src="../IMAGENES/CONSTLETVAR.png" alt="constLetVar"></div>
+
+        <ul>
+            <li>
+                <h3><code>var</code> (La forma antigua):</h3>
+                <p>Era la única forma de declarar variables hasta el año 2015 (ES6). Actualmente se considera una mala práctica en la mayoría de los casos.</p>
+                <ul>
+                    <li><b>Alcance</b>: Tiene un "ámbito de función"(function scope), lo que provoca que la variable se escape de los bloques if o for y pueda ser accedida (y modificada por error) desde fuera de ellos, afectando a la seguridad y estabilidad del código.</li>
+                    <li><b>Hoisting</b>:JavaScript eleva las declaraciones de var al principio del código, lo que permite usarlas antes de definirlas (aunque devuelven undefined), lo cual genera mucha confusión.</li>
+                    <li><b>Redeclaracion</b>:Permite declarar la misma variable varias veces sin dar error, lo que puede causar que sobrescribas datos importantes por accidente.</li>
+                </ul>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        var nombre = "Jon";
+                        var nombre = "Mikel"; // No da error, simplemente la sobrescribe.
+                        console.log(nombre); // Resultado: Mikel
+                    </code>
+                </pre>
+            </li>
+            <li>
+                <h3><code>let</code>:</h3>
+                <p>Introducida en ES6, es la forma recomendada para variables cuyo valor va a cambiar a lo largo del programa.</p>
+                <ul>
+                    <li><b>Alcance de bloque</b>: Esta es su mayor ventaja. Si declaras un let dentro de un if o un bucle, esa variable muere al salir de ese bloque { }. Esto protege la memoria y evita errores.</li>
+                    <li><b>No permite redeclaración</b>: Si intentas declarar dos veces la misma variable con let en el mismo sitio, el programa se detendrá y te dará un error, lo cual es mucho más seguro.</li>
+                </ul>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        let edad = 25;
+                        // let edad = 26; // Error! no puedes volver a declararla.
+                        edad = 26; // Esto sí funciona: reasignar el valor.
+                    </code>
+                </pre>
+            </li>
+            <li>
+                <h3><code>const</code>:</h3>
+                <p>Se utiliza para declarar constantes. Una vez que le asignas un valor, no puedes cambiarlo (con excepciones en objetos y arrays).</p>
+                <ul>
+                    <li><b>Inmutabilidad</b>: No permite la reasignación. Si intentas cambiar el valor de un const, el programa lanzará un error.</li>
+                    <li><b>Obligatoriedad</b>: Debes asignarle un valor en el mismo momento en que la declaras; no puedes dejarla vacía.</li>
+                    <li><b>Alcance</b>: Al igual que let, tiene alcance de bloque.</li>
+                </ul>
+
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        const PI = 3.1416;
+                        // PI = 3.15; // Error! No se puede reasignar una constante.
+                    </code>
+                </pre>
+            </li>
+        </ul>
+
+        <h3>Beneficios y buenas practicas</h3>
+        <ul>
+            <li>
+                <b>Usa <code>const</code> por defecto</b>: Empieza declarando todo con const. Si más adelante te das cuenta de que el valor necesita cambiar (como un contador), cámbialo a let. Esto hace que tu código sea más predecible.
+            </li>
+            <li>
+                <b>No usar <code>var</code></b>: Casi no hay situaciones en el desarrollo de hoy en dia donde var sea necesario. Usar let y const ayuda a que el navegador gestione mejor la basura y libere memoria más rápido.
+            </li>
+            <li>
+                <b>Seguridad en el alcance</b>: Al usar alcance de bloque, evitas que variables de un bucle interfieran con variables de otra parte de tu aplicación. Es como tener cajas cerradas para tus datos.
+            </li>
+            <li>
+                <b>Mutabilidad en Objetos</b>: Un detalle avanzado: si usas <code>const</code> con un Array o un Objeto, puedes cambiar lo que hay dentro (añadir elementos, cambiar propiedades), pero no puedes sustituir el Array entero por otro.
+            </li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué es una función de flecha?</h1>
+        <p>Introducidas en ES6, las funciones de flecha ofrecen una sintaxis más compacta y resuelven problemas históricos relacionados con el contexto de ejecución. Son la forma estándar de escribir funciones en frameworks como React o Vue.</p>
+
+        <div class="imagen"><img src="../IMAGENES/FUNCIONFLECHA.png" alt="flecha"></div>
+
+        <h2>¿Por qué se utilizan?</h2>
+        Se utilizan principalmente para dos cosas: limpieza de código y control del contexto. Al eliminar palabras clave como <code>function</code> y <code>return</code> en ciertos casos el código se vuelve mucho más legible, especialmente cuando pasamos funciones como argumentos de otras funciones (como en los bucles).
+
+        <h3>Sintaxis y Variaciones</h3>
+        <p>La sintaxis utiliza una flecha (=>) para separar los parámetros del cuerpo de la función.</p>
+        
+        <ul>
+            <li>
+                <p><b>Sintaxis basica</b>:</p>
+        <pre>
+            <code>
+                const saludar = (nombre) => {
+                    return "Hola " + nombre;
+                };
+            </code>
+        </pre>
+            </li>
+
+            <li>
+                <p><b>Cuerpo de una sola linea</b>: Si la función solo tiene una línea, podemos quitar las llaves y la palabra return. JavaScript entiende que queremos devolver ese valor.</p>
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        const duplicar = (n) => n * 2;
+                    </code>
+                </pre>
+            </li>
+
+            <li>
+                <p><b>Sin parentesis</b>:Si solo hay un parámetro, podemos incluso quitar los paréntesis.</p>
+                <p>Ej:</p>
+                <pre>
+                    <code>
+                        const cuadrado = x => x * x;
+                    </code>
+                </pre>
+            </li>
+        </ul>
+
+        <h3>El <code>this</code>:</h3>
+        <p>Las funciones normales tienen su propio <code>this</code> que cambia según quién las llame. Las funciones de flecha no tienen su propio <code>this</code>. Ellas heredan el <code>this</code> del lugar donde fueron creadas.</p>
+
+        <h3>Beneficios</h3>
+        <ul>
+            <li><b>Brevedad</b>: Ideal para funciones pequeñas y de una sola utilidad.</li>
+            <li><b>Legibilidad</b>: Menos ruido visual en el código.</li>
+            <li><b>Predictibilidad</b>: Al no tener su propio <code>this</code>, evitan errores comunes donde el contexto se perdía al ejecutar una función dentro de otra.</li>
+        </ul>
+        
+        <h3>Contextos de uso comun</h3>
+        <ul>
+            <li>
+                <b>Métodos de Array</b>: Son perfectas para usar dentro de <code>.map()</code>, <code>.filter()</code> o <code>.forEach()</code>.
+            </li>
+            <li>
+                <b>Callbacks</b>: Funciones que se pasan a temporizadores o promesas.
+            </li>
+        </ul>
+
+        <p>Ej. en un <code>.map()</code>:</p>
+        <pre>
+            <code>
+                const numeros = [1, 2, 3];
+                const dobles = numeros.map(n => n * 2);
+            </code>
+        </pre>
+
+        <h3>Buenas practicas</h3>
+        <ul>
+            <li><b>No las uses como metodos de objeto</b>: Si necesitas acceder a otras propiedades de un objeto usando <code>this</code>, no uses una función de flecha, porque el <code>this</code> apuntará al exterior (global) y no al objeto.</li>
+            <li><b>Que sean simples</b>: Si una función de flecha empieza a tener muchas líneas, quizás es mejor usar una función tradicional o una expresión de función para que sea más clara.</li>
+            <li><b>Úsalas para funciones anónimas</b>: Son ideales para funciones que no necesitan un nombre y se ejecutan en el momento.</li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué es la deconstrucción de variables?</h1>
+        <p>La deconstrucción de variables o Destructuring es una expresión de JavaScript que permite "desempaquetar" valores de arrays o propiedades de objetos en variables distintas de una forma muy rápida y legible. Es como un atajo en el que en lugar de acceder a cada trozo de datos uno por uno, puedes extraer todo lo que necesitas en una sola línea</p>
+
+        <h2>Porque se utiliza?</h2>
+        <p>Antes de ES6, para sacar datos de un objeto, tenías que crear una variable por cada propiedad. Si el objeto era grande, terminabas con diez líneas de código solo para empezar a trabajar. La deconstrucción elimina ese ruido y hace que el código sea mucho más limpio y fácil de mantener</p>
+
+        <h3>Deconstruccion de objetos</h3>
+        <p>Es la más utilizada, sobre todo cuando trabajas con datos que vienen de una base de datos o una API.</p>
+
+        <ul>
+            <li><b>Cómo funciona</b>: Usamos llaves { } al lado izquierdo de la asignación.</li>
+            <li><b>Ejemplo en texto</b>: Si tienes un objeto llamado usuario con las propiedades nombre y email, puedes extraerlas así:</br>
+                <code>const { nombre, email } = usuario;</code></br>
+                ↑ Ahora hay dos variables listas para usar sin tener que escribir <code>usuario.nombre</code> cada vez.</li>
+        </ul>
+
+        <h3>Deconstruccion de arrays</h3>
+        <p>Funciona de forma similar al de los objetos, pero se basa en la posición de los elementos.</p>
+        <ul>
+            <li><b>Como funciona</b>:Usamos corchetes [ ] al lado izquierdo.</li>
+            <li>
+                <b>Ejemplo en texto</b>: Si tienes una lista de colores como <code>["rojo", "azul", "verde"]</code>, puedes guardarlos en variables individuales:
+                <p><code>const [primero, segundo] = colores;</code>← Aquí, la variable primero valdrá "rojo" y segundo valdrá "azul".</p>
+                
+            </li>
+        </ul>
+
+        <h3>Casos de uso y beneficios</h3>
+        <ul>
+            <li>
+                <p><b>Cambiar nombres de variables (Alias)</b>: A veces la propiedad de un objeto tiene un nombre raro o confuso. Puedes cambiarlo al deconstruir:</p>
+                <p><code>const { nombre_usuario: apodo } = usuario;</code>←Aquí extraes <code>nombre_usuario</code> pero lo guardas en una variable llamada <code>apodo</code></p>
+            </li>
+            <li>
+                <p><b>Valores por defecto</b>: Si intentas extraer algo que no existe, puedes darle un valor para que el programa no falle:</p>
+                <code>const { ciudad = "Desconocida" } = usuario;</code>
+            </li></br>
+            <li><b>Limpieza en funciones</b>: Es muy común de construir los parámetros de una función directamente en los paréntesis. Así, la función solo recibe lo que necesita y el código queda mucho más profesional.</li>
+        </ul>
+
+        <h3>Buenas practicas</h3>
+        <ul>
+            <li><b>No abusar en objetos grandes</b>: Si solo necesitas una cosa de un objeto de cincuenta propiedades, la deconstrucción es genial. Si necesitas las cincuenta, igual mejor mantener el objeto original para no llenar tu código de variables sueltas.</li>
+            <li><b>Debe poder leerse</b>: La deconstrucción permite hacer cosas complejas (como deconstruir objetos dentro de otros objetos), pero si se vuelve difícil de leer a primera vista, es mejor dividirlo en dos pasos.</li>
+            <li>
+                <b>Uso con el Operador Rest</b>: A menudo se combina la deconstrucción con los tres puntos (...) para sacar un valor y guardar el resto en otra variable. Por ejemplo:
+                <code>const [ganador, ...resto_participantes] = podio;</code>
+            </li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué hace el operador de extensión en JS?</h1>
+        <p>Se representa con tres puntos suspensivos (...) y su función principal es expandir o dispersar los elementos de un iterable (como un array o un objeto) en un lugar donde se esperan múltiples elementos</p>
+
+        <h2>Por qué se utiliza?</h2>
+        <p>Se utiliza para manipular colecciones de datos de forma inmutable. En programación, la inmutabilidad significa que en lugar de modificar un dato original (lo cual puede causar errores en otras partes de la aplicación), creamos una copia con los cambios necesarios. El operador de extensión hace que este proceso sea mas sencillo y visual.</p>
+
+        <h3>Uso en Arrays</h3>
+        <p>Es la forma más rápida de copiar o combinar listas sin usar métodos complejos como <code>concat</code>.</p>
+
+        <ul>
+            <li>
+                <p><b>Copiar un array:</b></p>
+                <code>const copia = [...original]</code>
+                <p>Esto crea una copia exacta pero independiente. Si cambias la copia el original no se ve afectado.</p>
+            </li>
+            <li>
+                <p><b>Combinar arrays:</b></p>
+                <code>const listaCompleta = [...lista1, ...lista2]</code>
+                <p>Une ambas listas en una sola.</p>
+            </li>
+            <li>
+               <p><b>Añadir elementos:</b></p>
+               <code>const nuevaLista = ["Primero", ...listaExistente, "Último"];</code>
+               <p>Puedes añadir elementos nuevos en cualquier posición mientras expandes el resto.</p>
+            </li>
+        </ul>
+
+        <h3>Uso en objetos</h3>
+        <p>Funciona de la misma manera que en los arrays, permitiendo crear nuevos objetos basados en otros existentes.</p>
+        <ul>
+            <li>
+                <p><b>Clonar y actualizar:</b></p>
+                <p><code>const usuarioActualizado = { ...usuarioOriginal, edad: 26 };</code>← Aquí estamos creando un nuevo objeto que tiene todo lo de <code>usuarioOriginal</code>, pero hemos cambiado o añadido la propiedad <code>edad</code>.</p>
+            </li>
+        </ul>
+
+        <h3>Beneficios y Casos de uso</h3>
+        <ul>
+            <li><b>Evitar mutaciones accidentales</b>: Al trabajar con React o Redux, es obligatorio no modificar el estado original, y el operador de extensión es la herramienta perfecta para generar estados nuevos.</li>
+            <li>
+                <p><b>Pasar argumentos a funciones</b>: Si tienes una función que recibe tres números y tú tienes un array con esos números, puedes usar el operador:</p>
+                <p><code>miFuncion(...misNumeros);</code>← Esto desempaqueta el array y pasa cada número como un argumento individual.</p>
+            </li>
+            <li><b>Convertir tipos de datos</b>: Muy útil para convertir algo que parece un array en un Array real de JavaScript para poder usar métodos como <code>.map()</code>.</li>
+        </ul>
+        
+        <h3>Buenas practicas</h3>
+        <ul>
+            <li><b>Cuidado con la "Copia Superficial" (Shallow Copy)</b>: El operador de extensión solo copia el primer nivel. Si tienes un objeto dentro de otro objeto, el de dentro seguirá estando conectado al original. Para objetos muy profundos, se necesitan otras técnicas.</li>
+            <li><b>Orden de las propiedades</b>: En los objetos, si pones una propiedad y luego expandes un objeto que tiene esa misma propiedad, el valor del objeto expandido sobrescribirá al anterior. El orden importa mucho: lo que va al final tiene prioridad.</li>
+            <li><b>No lo confundas con el Rest Operator</b>: Aunque usan los mismos tres puntos, el Spread expande datos, mientras que el Rest los recoge (como cuando deconstruimos y guardamos "el resto" en una variable)</li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué es la programación orientada a objetos?</h1>
+
+        <div class="imagen"><img src="../IMAGENES/OBJETOS.png" alt="objetos"></div>
+
+        <h3>Por qué se utiliza?</h3>
+        <p>Se utiliza para gestionar la complejidad en proyectos grandes. Al agrupar los datos y las funciones que los manipulan en una misma estructura (el objeto), el código se vuelve más modular, fácil de entender y reutilizable.</p>
+
+        <h3>Conceptos fundamentales</h3>
+        <ul>
+            <li>
+                <p><b>La Clase</b>:Una clase no es el objeto en sí, sino el plano o molde para crearlos. Define qué propiedades (datos) y métodos (acciones) tendrán los objetos que fabriquemos con ella. No contiene datos reales, solo la estructura. Se define con la palabra clave class y siempre empieza con Mayúscula.</p>
+            </li>
+
+            <li>
+                <p><b>El Objeto (La Instancia)</b>:Es el elemento real creado a partir de la clase. Cada objeto tiene su propia copia de las propiedades definidas en el molde.</p>
+
+            </li>
+
+            <li>
+                <p><b>El Constructor y los Metodos</b>:El constructor es una función especial que se ejecuta al nacer el objeto para asignarle sus valores iniciales. Los métodos son las funciones que el objeto puede realizar.</p>
+            </li>
+
+            <p><b>Sintaxis de la creacion de un objeto</b>:</p>
+            <pre>
+                <code>
+                    class NombreClase {
+                        constructor(param1, param2) { //
+                            this.propiedad1 = param1;
+                            this.propiedad2 = param2;
+                        }
+
+                    // Método de instancia
+                        metodoEjemplo() {
+                            // código
+                        }
+
+                    // Método estático (se llama en la clase, no en instancias)
+                        static metodoEstatico() {
+                            // código
+                        }
+                    }
+                </code>
+            </pre>
+        </ul>
+
+        <p><b>Ej:</b></p>
+        <pre>
+            <code>
+                class Perro {
+                    constructor(nombre, edad) {
+                        this.nombre = nombre;
+                        this.edad = edad;
+                    }
+
+                    ladrar() {
+                        console.log(`${this.nombre} dice: Guau!`);
+                    }
+                    }
+
+                // Crear un objeto (instancia)
+                const miPerro = new Perro("Negu", 3);
+
+                // Usarlo
+                console.log(miPerro.nombre); // "Negu"
+                console.log(miPerro.edad);   // 3
+                miPerro.ladrar();            // "Max dice: Guau!"
+            </code>
+        </pre>
+
+        <h3>Los 4 Pilares de la POO (Programación Orientada a Objetos)</h3>
+
+        <ul>
+            <li><b>Abstracción:</b> Consiste en mostrar solo lo necesario y ocultar la complejidad interna. El perro del ejemplo sabe usar el método <code>ladrar()</code>, pero no necesita saber cómo funcionan sus cuerdas vocales.</li>
+
+            <li>
+                <p><b>Encapsulamiento:</b> Sirve para proteger los datos internos del objeto. Usamos el símbolo "#"" para crear propiedades privadas que no pueden ser modificadas directamente desde fuera del objeto.</p>
+                <p>Ej:</p>
+                <p>En una cuenta bancaria, no queremos que alguien cambie el saldo manualmente. Obligamos a usar métodos de depósito.</p>
+                <ul>
+                    <li>
+                        <b>Propiedad privada</b>: #saldo = 0;
+                    </li>
+                    <li>
+                        <p><b>Uso correcto:</b> <code>miCuenta.depositar(100)</code> (Esto permite validar que el dinero no sea negativo antes de sumarlo).</p>
+                    </li>
+                </ul>
+            </li>
+            <p><b>Herencia:</b> Permite que una clase nueva (hijo) herede todas las propiedades y métodos de una clase existente (padre). Se utiliza la palabra extends.</p>
+
+            <p>Ej:</p>
+            <pre>
+                <code>
+                    class Vehiculo {
+                        constructor(tipo) {
+                            this.tipo = tipo;
+                        }
+                    }
+
+                    // Coche hereda de Vehiculo
+                    class Coche extends Vehiculo {
+                        constructor(tipo, marca) {
+                            super(tipo); // 'super' llama al constructor del padre (Vehiculo)
+                            this.marca = marca;
+                        }
+                    }
+                </code>
+            </pre>
+            <li>
+                <p><b>Polimorfismo</b></p>
+                <p>Es la capacidad de que diferentes clases respondan de forma distinta a la misma orden. Por ejemplo, un "Coche" y una "Bicicleta" pueden tener el método moverse(), pero el coche usa un motor y la bicicleta usa pedales.</p>
+            </li>
+
+            <h3>Buenas practicas</h3>
+            <ul>
+                <li><p><b>Nomenclatura:</b> Las clases siempre en PascalCase (Ej: <code>GestorDePagos</code>) y los métodos en camelCase (Ej: <code>procesarPago</code>).</p></li>
+                <li><p><b>Responsabilidad Única:</b> Una clase debe representar una sola cosa. No mezcles la lógica de, por ejemplo, un usuario con la lógica de envío de emails en el mismo sitio.</p></li>
+                <li><p><b>Evitar el acoplamiento:</b> Intenta que las clases no dependan demasiado unas de otras. Cuanto más independientes sean, más fácil será moverlas a otros proyectos en el futuro.</p></li>
+            </ul>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué es una promesa en JS?</h1>
+        <p>Una Promesa es un objeto que representa el éxito o el fracaso de una operación asíncrona.</p>
+
+        <h2>Por qué se utilizan?</h2>
+        <p>Antes de las promesas, se usaban funciones llamadas callbacks. Cuando habia muchas tareas seguidas, se terminaba con el famoso "Callback Hell" (código en forma de pirámide imposible de leer). Las promesas se utilizan para que el código asíncrono parezca más organizado y sea más fácil de manejar.</p>
+
+        <h3>Estados de una promesa</h3>
+        <ul>
+            <li><p><b>Pending (Pendiente):</b> Es el estado inicial. La operación aún no ha terminado.</p></li>
+            <li><p><b>Fulfilled (Resuelta):</b> La operación se completó con éxito y ya tenemos el valor.</p></li>
+            <li><p><b>Rejected (Rechazada):</b> La operación falló por algún motivo (error de red, datos inválidos, etc.).</p></li>
+        </ul>
+
+        <h3>Sintaxis y ejecucion</h3>
+        <p>Para crear una promesa usamos el constructor new Promise. Para ejecutarla, utilizamos los métodos <code>.then()</code> y <code>.catch()</code>.</p>
+
+        <p>Ej:</p>
+        <pre>
+            <code>
+                const comprobarStock = new Promise((resolve, reject) => {
+                    const hayStock = true;
+
+                    // Simulamos un retraso de 2 segundos
+                    setTimeout(() => {
+                        if (hayStock) {
+                            resolve("Producto disponible"); // Éxito
+                        } else {
+                            reject("Lo sentimos, no hay stock."); // Error
+                        }
+                    }, 2000);
+                });
+
+                // Ejecutando la promesa
+                comprobarStock
+                    .then((mensaje) => {
+                        console.log(mensaje); // Se ejecuta si hay éxito (resolve)
+                    })
+                    .catch((error) => {
+                        console.log("Error:", error); // Se ejecuta si falla (reject)
+                    })
+                    .finally(() => {
+                        console.log("Proceso finalizado."); // Se ejecuta siempre al terminar
+                    });
+            </code>
+        </pre>
+
+        <h3>Beneficios</h3>
+        <ul>
+            <li><p><b>Encadenamiento:</b> Puedes ejecutar varias tareas asíncronas una detrás de otra usando varios <code>.then()</code>. El resultado de uno pasa al siguiente.</p></li>
+            <li><p><b>Manejo de errores centralizado:</b> Con un solo <code>.catch()</code> al final de la cadena, puedes capturar cualquier error que haya ocurrido en cualquiera de los pasos anteriores.</p></li>
+            <li><p><b>Legibilidad:</b> El código fluye de arriba hacia abajo de forma lógica, a diferencia de los callbacks anidados.</p></li>
+        </ul>
+
+        <h3>Usos comunes</h3>
+        <ul>
+            <li><p><b>Peticiones HTTP (Fetch API): </b>Cuando pides datos a un servidor o una API externa.</p></li>
+            <li><p><b>Bases de Datos: </b>Leer o escribir información en bases de datos como MongoDB o SQL.</p></li>
+            <li><p><b>Temporizadores: </b>Operaciones que deben esperar un tiempo determinado antes de ejecutarse</p></li>
+        </ul>
+
+        <h3>Buenas practicas</h3>
+        <ul>
+            <li><p><b>No olvidar el .catch(): </b>Siempre debes manejar el posible error de una promesa. Si no lo haces tu aplicación podría romperse silenciosamente sin que salte el error.</p></li>
+            <li><p><b>Evitar el anidamiento: </b>Si dentro de un <code>.then()</code> necesitas usar otra promesa no la anides. Devuélvela (return) y usa otro <code>.then()</code> fuera. Esto mantiene el código limpio.</p></li>
+            <li><p><b>Uso de Promise.all(): </b>Si tienes que hacer varias peticiones a la vez (por ejemplo, cargar los datos de un usuario y sus fotos), usa <code>Promise.all([promesa1, promesa2])</code>. Esto hace que todas se ejecuten en paralelo y terminen más rápido.</p></li>
+        </ul>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <h1>¿Qué hacen async y await por nosotros?</h1>
+        <p>Introducidos en ES2017, Async y Await son palabras clave que se colocan encima de las promesas para que el código sea más limpio. Su objetivo es evitar las largas cadenas de <code>.then()</code> y <code>.catch()</code>, permitiéndonos escribir lógica asíncrona de una forma mucho más natural.</p>
+
+        <h3>Como funcionan?</h3>
+        <ul>
+            <li><p><b>async: </b>Se coloca antes de la definición de una función. Esto le indica a JavaScript que esa función siempre devolverá una promesa.</p></li>
+            <li><p><b>await: </b>Solo se puede usar dentro de una función <code>async</code>. Hace que el código se pause en esa línea hasta que la promesa se resuelva, y luego continúa con el resultado.</p></li>
+        </ul>
+
+        <h3>Sintaxis: Promesa clasica</h3>
+        <pre>
+            <code>
+                function obtenerDatos() {
+                    fetch("https://api.ejemplo.com/usuario")
+                        .then(respuesta => respuesta.json())
+                        .then(datos => console.log(datos))
+                        .catch(error => console.log(error));
+                }
+            </code>
+        </pre>
+
+        <h3>Sintaxis: con Async/Await</h3>
+        <pre>
+            <code>
+                async function obtenerDatos() {
+                    try {
+                        const respuesta = await fetch("https://api.ejemplo.com/usuario");
+                        const datos = await respuesta.json();
+                        console.log(datos);
+                    } catch (error) {
+                        console.log("Hubo un error:", error);
+                    }
+                }
+            </code>
+        </pre>
+
+        <h3>Beneficios</h3>
+        <ul>
+            <li><p><b>Buena legibilidad: </b>El código parece una lista de instrucciones normales. No hay anidamientos ni flechas que confundan la vista.</p></li>
+            <li><p><b>Tratamiento de errores con try/catch: </b>Podemos usar el bloque estándar <code>try { ... } catch { ... }</code> que se usa en casi todos los lenguajes de programación, lo que hace que el manejo de errores sea mucho más intuitivo.</p></li>
+            <li><p><b>Debugging sencillo: </b>Es mucho más fácil poner un punto de interrupción (breakpoint) y ver qué pasa línea por línea que intentar seguir el rastro dentro de una cadena de <code>.then()</code>.</p></li>
+        </ul>
+
+        <h3>Buenas practicas</h3>
+        <ul>
+            <li><p><b>No olvidar el try/catch: </b>Al usar <code>await</code>, si la promesa falla y no tienes un bloque <code>catch</code>, el programa lanzará un error global. Siempre envuelve tus llamadas asíncronas en un <code>try/catch</code>.</p></li>
+            <li><p><b>Cuidado con el secuencialismo innecesario: </b>Si tienes dos tareas que no dependen la una de la otra, no pongas <code>await</code> en ambas seguidas, porque la segunda no empezará hasta que termine la primera. En ese caso es mejor lanzarlas a la vez con <code>Promise.all()</code>.</p></li>
+            <li>
+                <p><b>Funciones flecha async: </b>También puedes usarlas con la sintaxis de flecha:</p>
+                <pre>
+                    <code>
+                        const obtenerDatos = async () => { ... };
+                    </code>
+                </pre>
+            </li>
+        </ul>
+    </div>
+</body>
+
+</html>
